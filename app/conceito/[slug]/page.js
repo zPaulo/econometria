@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { ArrowLeft, BookOpen, AlertTriangle } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
+import { getConcept } from '@/lib/study-client';
 
 export default function ConceitoPage() {
   const params = useParams();
@@ -13,10 +14,9 @@ export default function ConceitoPage() {
 
   useEffect(() => {
     if (!slug) return;
-    fetch(`/api/conceito/${slug}`)
-      .then(res => res.json())
+    getConcept(slug)
       .then(data => {
-        if (!data.error) setConcept(data);
+        setConcept(data);
         setLoading(false);
       })
       .catch(err => {

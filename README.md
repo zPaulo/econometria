@@ -29,6 +29,12 @@ To learn more about Next.js, take a look at the following resources:
 
 You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
+## GitHub Pages
+
+Use Node.js 24, execute `npm ci` e rode `npm run build:pages` para gerar o site em `out/`. O workflow publica essa pasta quando **Settings → Pages → Source** está configurado como **GitHub Actions**.
+
+A versão estática inclui módulos, aulas, testes, glossário e simulado. O painel usa o histórico de respostas armazenado no navegador em que o visitante estudou.
+
 ## Deploy on Vercel
 
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.

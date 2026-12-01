@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, Radar } from 'recharts';
 import { Terminal, BrainCircuit, Activity, AlertTriangle, CheckCircle2 } from 'lucide-react';
+import { getProgress } from '@/lib/study-client';
 
 export default function AnalyticsPage() {
   const [themes, setThemes] = useState([]);
@@ -10,8 +11,7 @@ export default function AnalyticsPage() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch('/api/progress')
-      .then(r => r.json())
+    getProgress()
       .then(data => {
         if (data.success) {
           // Format for Recharts
@@ -32,8 +32,9 @@ export default function AnalyticsPage() {
           setThemes(formattedThemes);
           setConcepts(formattedConcepts);
         }
-        setLoading(false);
-      });
+      })
+      .catch(console.error)
+      .finally(() => setLoading(false));
   }, []);
 
   if (loading) {

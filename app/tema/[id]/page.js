@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
 import Link from 'next/link';
 import { ArrowLeft, BookOpen, MonitorPlay, Activity } from 'lucide-react';
+import { getLesson } from '@/lib/study-client';
 
 export default function TemaDashboardPage() {
   const params = useParams();
@@ -12,8 +13,7 @@ export default function TemaDashboardPage() {
 
   useEffect(() => {
     if (!id) return;
-    fetch(`/api/questions/${id}`)
-      .then(res => res.json())
+    getLesson(id)
       .then(data => {
         if (data && data.theme) {
           setTheme(data.theme);

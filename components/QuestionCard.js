@@ -1,7 +1,9 @@
 'use client';
 import { useState } from 'react';
+import Link from 'next/link';
 import { CheckCircle2, XCircle, MousePointer2 } from 'lucide-react';
 import GlossaryTooltip from './GlossaryTooltip';
+import { recordAnswer } from '@/lib/study-client';
 
 export default function QuestionCard({ question, glossary }) {
   const [selectedOption, setSelectedOption] = useState(null);
@@ -25,14 +27,8 @@ export default function QuestionCard({ question, glossary }) {
       setViewingExplanationFor(selectedOption);
       
       // Save progress
-      fetch('/api/progress', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ 
-          question_id: question.id, 
-          is_correct: selectedOption.is_correct 
-        })
-      }).catch(err => console.error('Failed to log progress:', err));
+      recordAnswer(question, selectedOption.is_correct)
+        .catch(err => console.error('Failed to log progress:', err));
     }
   };
 
@@ -186,9 +182,9 @@ export default function QuestionCard({ question, glossary }) {
 
           {!viewingExplanationFor.is_correct && viewingExplanationFor.id === confirmedOption?.id && question.concept_slug && (
             <div style={{ marginTop: '20px', textAlign: 'center' }}>
-               <a href={`/conceito/${question.concept_slug}`} className="btn" style={{ borderColor: 'var(--error-color)', color: 'var(--error-color)' }}>
+               <Link href={`/conceito/${question.concept_slug}`} className="btn" style={{ borderColor: 'var(--error-color)', color: 'var(--error-color)' }}>
                  [ REVISAR CONCEITO: {question.concept_slug.toUpperCase()} ]
-               </a>
+               </Link>
             </div>
           )}
         </div>

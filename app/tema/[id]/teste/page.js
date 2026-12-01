@@ -4,6 +4,7 @@ import { useParams } from 'next/navigation';
 import Link from 'next/link';
 import { ArrowLeft, MonitorPlay } from 'lucide-react';
 import QuestionCard from '../../../../components/QuestionCard';
+import { getGlossary, getQuestions } from '@/lib/study-client';
 
 export default function TemaTestePage() {
   const params = useParams();
@@ -15,8 +16,8 @@ export default function TemaTestePage() {
   useEffect(() => {
     if (!id) return;
     Promise.all([
-      fetch(`/api/questions/${id}`).then(res => res.json()),
-      fetch('/api/glossary').then(res => res.json())
+      getQuestions(id),
+      getGlossary()
     ]).then(([resData, gData]) => {
       if (resData && Array.isArray(resData.questions)) {
         setData(resData);

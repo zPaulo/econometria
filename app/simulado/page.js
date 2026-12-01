@@ -2,6 +2,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Clock, CheckCircle2, XCircle, ChevronRight, ChevronLeft, Flag } from 'lucide-react';
+import { getExam, recordAnswer } from '@/lib/study-client';
 
 export default function SimuladoPage() {
   const [questions, setQuestions] = useState([]);
@@ -12,12 +13,12 @@ export default function SimuladoPage() {
   const [isFinished, setIsFinished] = useState(false);
 
   useEffect(() => {
-    fetch('/api/simulado?limit=50')
-      .then(res => res.json())
+    getExam()
       .then(data => {
         if(data.success) setQuestions(data.data);
-        setLoading(false);
-      });
+      })
+      .catch(console.error)
+      .finally(() => setLoading(false));
   }, []);
 
   useEffect(() => {
@@ -52,17 +53,13 @@ export default function SimuladoPage() {
 
   const handleFinish = () => {
     setIsFinished(true);
-    // Post all answers to /api/progress silently to track analytics
+    // Record each answered question for the analytics panel.
     Object.keys(answers).forEach(idx => {
       const q = questions[idx];
       const optId = answers[idx];
       const selectedOpt = q.options.find(o => o.id === optId);
       if (selectedOpt) {
-        fetch('/api/progress', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ question_id: q.id, is_correct: selectedOpt.is_correct })
-        }).catch(e => console.error(e));
+        recordAnswer(q, selectedOpt.is_correct).catch(console.error);
       }
     });
   };

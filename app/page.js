@@ -2,14 +2,14 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { Activity, TrendingUp, BarChart2 } from 'lucide-react';
+import { getThemes } from '@/lib/study-client';
 
 export default function Home() {
   const [themes, setThemes] = useState([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch('/api/themes')
-      .then(res => res.json())
+    getThemes()
       .then(data => {
         if (Array.isArray(data)) setThemes(data);
         else setThemes([]);

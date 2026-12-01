@@ -5,7 +5,7 @@ import { NextResponse } from 'next/server';
 
 export async function GET(request) {
   try {
-    const limit = parseInt(searchParams.get('limit')) || 10;
+    const limit = parseInt(request.nextUrl.searchParams.get('limit'), 10) || 10;
 
     // Fetch random questions
     const questionsRes = await db.execute({

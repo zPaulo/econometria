@@ -4,6 +4,7 @@ import { useParams } from 'next/navigation';
 import Link from 'next/link';
 import { ArrowLeft, BookOpen, Activity } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
+import { getLesson } from '@/lib/study-client';
 
 export default function TemaAulaPage() {
   const params = useParams();
@@ -13,8 +14,7 @@ export default function TemaAulaPage() {
 
   useEffect(() => {
     if (!id) return;
-    fetch(`/api/lessons/${id}`)
-      .then(res => res.json())
+    getLesson(id)
       .then(resData => {
         if (resData && !resData.error) {
           setData(resData);
